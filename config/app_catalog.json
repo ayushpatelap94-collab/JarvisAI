@@ -1,0 +1,141 @@
+{
+  "apps": [
+    {
+      "name": "File Explorer",
+      "aliases": [
+        "file explorer",
+        "explorer",
+        "files"
+      ],
+      "launch": {
+        "type": "exec",
+        "args": [
+          "explorer.exe"
+        ]
+      },
+      "exe": [
+        "explorer.exe"
+      ],
+      "reuse_window": false
+    },
+    {
+      "name": "Calculator",
+      "aliases": [
+        "calculator",
+        "calc"
+      ],
+      "launch": {
+        "type": "exec",
+        "args": [
+          "calc.exe"
+        ]
+      },
+      "title_exact": [
+        "Calculator"
+      ]
+    },
+    {
+      "name": "Notepad",
+      "aliases": [
+        "notepad"
+      ],
+      "launch": {
+        "type": "exec",
+        "args": [
+          "notepad.exe"
+        ]
+      },
+      "exe": [
+        "notepad.exe"
+      ],
+      "title_contains": [
+        "Notepad"
+      ]
+    },
+    {
+      "name": "Paint",
+      "aliases": [
+        "paint",
+        "mspaint"
+      ],
+      "launch": {
+        "type": "exec",
+        "args": [
+          "mspaint.exe"
+        ]
+      },
+      "exe": [
+        "mspaint.exe"
+      ],
+      "title_contains": [
+        "Paint"
+      ]
+    },
+    {
+      "name": "Chrome",
+      "aliases": [
+        "chrome",
+        "google chrome"
+      ],
+      "launch": {
+        "type": "shell",
+        "command": "start chrome"
+      },
+      "exe": [
+        "chrome.exe"
+      ]
+    },
+    {
+      "name": "VS Code",
+      "aliases": [
+        "vs code",
+        "vscode",
+        "visual studio code"
+      ],
+      "launch": {
+        "type": "shell",
+        "command": "code"
+      },
+      "exe": [
+        "code.exe"
+      ],
+      "title_contains": [
+        "Visual Studio Code"
+      ]
+    },
+    {
+      "name": "Windows Settings",
+      "aliases": [
+        "settings",
+        "setting",
+        "windows settings"
+      ],
+      "launch": {
+        "type": "shell",
+        "command": "start ms-settings:"
+      },
+      "title_exact": [
+        "Settings"
+      ]
+    },
+    {
+      "name": "Task Manager",
+      "aliases": [
+        "task manager",
+        "taskmgr"
+      ],
+      "launch": {
+        "type": "exec",
+        "args": [
+          "taskmgr.exe"
+        ]
+      },
+      "exe": [
+        "taskmgr.exe"
+      ],
+      "title_exact": [
+        "Task Manager"
+      ]
+    }
+  ]
+}

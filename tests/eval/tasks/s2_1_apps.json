@@ -1,0 +1,329 @@
+{
+  "suite": "s2_1_apps",
+  "description": "Drop 2.1: verified open_app resolver path (non-catalog apps) and old-resolver fallback.",
+  "tasks": [
+    {
+      "id": "app-01",
+      "workflow": "tools",
+      "title": "open_app (resolver path) launches an installed app and verifies that its window appeared",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_resolve_window",
+            "returns": {
+              "status": "none",
+              "candidates": []
+            }
+          },
+          {
+            "target": "src.tools.app_tools:_resolve_app",
+            "returns": {
+              "status": "ok",
+              "candidates": [],
+              "candidate": {
+                "type": "app",
+                "name": "Spotify",
+                "path": "",
+                "score": 97,
+                "payload": {
+                  "launchable": true,
+                  "source": "start_apps",
+                  "app_id": "SpotifyAB.SpotifyMusic",
+                  "name": "Spotify"
+                }
+              }
+            }
+          },
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_appear:Spotify.exe|Spotify Free",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "call": "src.core.tool_spec:execute_tool",
+          "args": [
+            "open_app",
+            {
+              "name": "spotify"
+            }
+          ],
+          "expect": {
+            "reply_contains": [
+              "[OK]",
+              "Opening Spotify."
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "SpotifyMusic"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "app-02",
+      "workflow": "tools",
+      "title": "open_app (resolver path) focuses an already running app instead of launching a second copy",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_resolve_window",
+            "returns": {
+              "status": "ok",
+              "candidates": [],
+              "candidate": {
+                "type": "window",
+                "name": "Spotify Premium",
+                "payload": {
+                  "hwnd": 101
+                }
+              }
+            }
+          },
+          {
+            "target": "src.tools.window_tools:_user32",
+            "fixture": "user32_cooperative"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "call": "src.core.tool_spec:execute_tool",
+          "args": [
+            "open_app",
+            {
+              "name": "spotify"
+            }
+          ],
+          "expect": {
+            "reply_contains": [
+              "[OK]",
+              "Switched to Spotify Premium."
+            ],
+            "effects_exclude": [
+              {
+                "type": "subprocess"
+              }
+            ],
+            "effects_include": [
+              {
+                "type": "win32.SetForegroundWindow"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "app-03",
+      "workflow": "tools",
+      "title": "Ambiguous app name: ask, never guess, launch nothing",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_resolve_window",
+            "returns": {
+              "status": "none",
+              "candidates": []
+            }
+          },
+          {
+            "target": "src.tools.app_tools:_resolve_app",
+            "returns": {
+              "status": "ambiguous",
+              "candidates": [
+                {
+                  "type": "app",
+                  "name": "Visual Studio Code",
+                  "score": 88
+                },
+                {
+                  "type": "app",
+                  "name": "Visual Studio 2022",
+                  "score": 86
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "call": "src.core.tool_spec:execute_tool",
+          "args": [
+            "open_app",
+            {
+              "name": "visual studio"
+            }
+          ],
+          "expect": {
+            "reply_contains": [
+              "[NEEDS_CONFIRMATION]",
+              "multiple close targets"
+            ],
+            "no_effects": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "app-04",
+      "workflow": "tools",
+      "title": "Unknown app: clean FAILED, nothing launched",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_resolve_window",
+            "returns": {
+              "status": "none",
+              "candidates": []
+            }
+          },
+          {
+            "target": "src.tools.app_tools:_resolve_app",
+            "returns": {
+              "status": "none",
+              "candidates": []
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "call": "src.core.tool_spec:execute_tool",
+          "args": [
+            "open_app",
+            {
+              "name": "flurbo"
+            }
+          ],
+          "expect": {
+            "reply_contains": [
+              "[FAILED]",
+              "nahi mila"
+            ],
+            "no_effects": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "app-05",
+      "workflow": "tools",
+      "title": "Launched but no window appears: UNVERIFIED, not 'opened'",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_resolve_window",
+            "returns": {
+              "status": "none",
+              "candidates": []
+            }
+          },
+          {
+            "target": "src.tools.app_tools:_resolve_app",
+            "returns": {
+              "status": "ok",
+              "candidates": [],
+              "candidate": {
+                "type": "app",
+                "name": "Spotify",
+                "path": "",
+                "score": 97,
+                "payload": {
+                  "launchable": true,
+                  "source": "start_apps",
+                  "app_id": "SpotifyAB.SpotifyMusic",
+                  "name": "Spotify"
+                }
+              }
+            }
+          },
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_nothing_appears",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "call": "src.core.tool_spec:execute_tool",
+          "args": [
+            "open_app",
+            {
+              "name": "spotify"
+            }
+          ],
+          "expect": {
+            "reply_contains": [
+              "[UNVERIFIED]",
+              "abhi dikhi nahi"
+            ],
+            "reply_not_contains": [
+              "[OK]"
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "SpotifyMusic"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "app-06",
+      "workflow": "tools",
+      "title": "'downloads kholo' (a folder, not an app) still reaches the old resolver",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_resolve_window",
+            "returns": {
+              "status": "none",
+              "candidates": []
+            }
+          },
+          {
+            "target": "src.tools.app_tools:_resolve_app",
+            "returns": {
+              "status": "none",
+              "candidates": []
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "downloads kholo",
+          "expect": {
+            "reply_not_contains": [
+              "nahi mila"
+            ],
+            "effects_include": [
+              {
+                "type": "os.startfile",
+                "path_contains": "Downloads"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

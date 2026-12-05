@@ -1,0 +1,43 @@
+import groovy.json.JsonSlurper
+
+plugins {
+    id 'com.android.application'
+}
+
+def sharedVersionFile = new File(rootProject.projectDir.parentFile, 'config/jarvis_version.json')
+def sharedVersion = sharedVersionFile.exists() ? new JsonSlurper().parse(sharedVersionFile) : [
+        version: '17.2.1-dev',
+        display_version: 'v17.2.1 DEV',
+        build_id: 'v17.2.1-autoconnect-handshake-20260923',
+        android_version_code: 4
+]
+
+android {
+    namespace 'com.ayush.jarvisphone'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.ayush.jarvisphone'
+        minSdk 29
+        targetSdk 35
+        versionCode (sharedVersion.android_version_code as Integer)
+        versionName (sharedVersion.version as String)
+        buildConfigField 'String', 'JARVIS_BUILD_ID', '\"' + (sharedVersion.build_id as String) + '\"'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

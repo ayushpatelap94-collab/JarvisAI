@@ -1,0 +1,8 @@
+{
+  "permissions_enforce": false,
+  "audit": false,
+  "router_v2": false,
+  "privacy_gate": false,
+  "tools_v2": false,
+  "open_app_first": true
+}

@@ -1,0 +1,35 @@
+JarvisAI - Third-Party Open-Source Licenses Notice
+==================================================
+JarvisAI builds on open-source Python packages under their respective licenses.
+Versions and license labels below were read from installed package metadata.
+Always inspect each package's bundled LICENSE file before commercial distribution.
+
+Smart Upgrade Modules:
+- silero-vad (6.3) | License: MIT License | Stage 1 - Local Voice Activity Detection (CPU ONNX)
+- onnxruntime (1.29.0) | License: MIT License | Stage 1/2 - Lightweight CPU ONNX inference
+- openwakeword (0.6.0) | License: Apache Software License | Stage 1 - Local 'Hey Jarvis' wake-word detection
+- torch (2.13.0) | License: Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT | Stage 1 - Tensor utility for Silero VAD
+- fastembed (0.9.1) | License: Apache-2.0 | Stage 2 - Local CPU semantic embeddings
+- chromadb (1.5.9) | License: Apache Software License | Stage 2 - Local persistent vector database
+- pypdf (7.2.0) | License: BSD-3-Clause | Stage 2 - PDF text extraction for RAG
+- playwright (1.65.3) | License: Apache-2.0 | Stage 4 - Browser automation using local Chrome/Edge
+
+Core Packages:
+- python-dotenv (1.2.4) | License: BSD-3-Clause
+- requests (2.34.2) | License: Apache-2.0
+- numpy (2.5.2) | License: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
+- pydantic (2.14.4) | License: MIT
+- SpeechRecognition (3.17.0) | License: BSD-3-Clause
+- PyAudio (0.2.14) | License: MIT
+- sounddevice (0.5.5) | License: MIT
+- pyttsx3 (2.99) | License: MPL-2.0
+- edge-tts (7.4.2) | License: LGPL-3.0-only AND MIT
+- faster-whisper (1.2.1) | License: MIT
+- opencv-contrib-python (5.0.0.93) | License: Apache 2.0
+- pillow (12.3.0) | License: MIT-CMU
+- pygame (2.6.1) | License: LGPL
+- psutil (7.2.2) | License: BSD-3-Clause
+- PyAutoGUI (0.9.54) | License: BSD
+- PyGetWindow (0.0.9) | License: BSD
+- pywin32 (312) | License: PSF
+- ddgs (9.16.1) | License: MIT

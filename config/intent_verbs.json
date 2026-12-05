@@ -1,0 +1,36 @@
+{
+  "open_prefix": [
+    "open",
+    "launch",
+    "start",
+    "run"
+  ],
+  "open_suffix": [
+    "kholo",
+    "khol do",
+    "khol de",
+    "khol",
+    "chalu karo",
+    "chalu kar do",
+    "chalu kar",
+    "chalao",
+    "chala do",
+    "open karo",
+    "open kar do",
+    "open kar",
+    "start karo",
+    "start kar do",
+    "start kar"
+  ],
+  "fillers": [
+    "please",
+    "jarvis",
+    "mujhe",
+    "zara",
+    "the",
+    "app",
+    "application",
+    "ko",
+    "ek"
+  ]
+}

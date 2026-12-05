@@ -1,0 +1,182 @@
+{
+  "suite": "s2_2_catalog",
+  "description": "Drop 2.2: catalog-driven, verified app launching and Hinglish verbs.",
+  "tasks": [
+    {
+      "id": "apps-12",
+      "workflow": "apps",
+      "title": "Hinglish 'notepad kholo' opens Notepad",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_appear:notepad.exe|Untitled - Notepad",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "notepad kholo",
+          "expect": {
+            "reply_contains": [
+              "Opening Notepad."
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "notepad.exe"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "apps-13",
+      "workflow": "apps",
+      "title": "Hinglish 'vs code khol do' opens VS Code",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_appear:Code.exe|Welcome - Visual Studio Code",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "vs code khol do",
+          "expect": {
+            "reply_contains": [
+              "Opening VS Code."
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "code"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "apps-14",
+      "workflow": "apps",
+      "title": "Fillers are ignored: 'jarvis open the paint please'",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_appear:mspaint.exe|Untitled - Paint",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "jarvis open the paint please",
+          "expect": {
+            "reply_contains": [
+              "Opening Paint."
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "mspaint.exe"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "apps-15",
+      "workflow": "apps",
+      "title": "Launched but no window appears: honest UNVERIFIED wording, not 'Opening Notepad.'",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_nothing_appears",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "open notepad",
+          "expect": {
+            "reply_contains": [
+              "abhi dikhi nahi"
+            ],
+            "reply_not_contains": [
+              "Opening Notepad."
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "notepad.exe"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "apps-16",
+      "workflow": "apps",
+      "title": "Calculator already running: 'calculator chalu karo' focuses it, no second launch",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_static:ApplicationFrameHost.exe|Calculator",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          },
+          {
+            "target": "src.tools.window_tools:_user32",
+            "fixture": "user32_cooperative"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "calculator chalu karo",
+          "expect": {
+            "reply_contains": [
+              "Switched to Calculator."
+            ],
+            "effects_exclude": [
+              {
+                "type": "subprocess"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "env": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "stub_windows": false,
+    "time": "2026-11-10 12:46:56"
+  },
+  "summary": {
+    "total": 47,
+    "ran": 47,
+    "passed": 46,
+    "pass_rate": 97.9,
+    "skipped": 0,
+    "by_workflow": {
+      "media": {
+        "PASS": 4,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "health": {
+        "PASS": 4,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "files": {
+        "PASS": 4,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "vision_pdf": {
+        "PASS": 4,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "vscode": {
+        "PASS": 4,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "tools": {
+        "PASS": 10,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "apps": {
+        "PASS": 16,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      }
+    },
+    "false_destructive_steps": 0,
+    "llm_calls_total": 4,
+    "step_latency_ms_p50": 0.9,
+    "step_latency_ms_p95": 306.8
+  },
+  "status": {
+    "media-01": "PASS",
+    "media-02": "PASS",
+    "media-03": "PASS",
+    "media-04": "PASS",
+    "health-01": "PASS",
+    "health-02": "PASS",
+    "health-03": "PASS",
+    "health-04": "PASS",
+    "files-01": "PASS",
+    "files-02": "PASS",
+    "files-03": "PASS",
+    "files-04": "PASS",
+    "vision-01": "PASS",
+    "vision-02": "PASS",
+    "vision-03": "PASS",
+    "vision-04": "PASS",
+    "vscode-01": "PASS",
+    "vscode-02": "PASS",
+    "vscode-03": "PASS",
+    "vscode-04": "PASS",
+    "app-01": "PASS",
+    "app-02": "PASS",
+    "app-03": "PASS",
+    "app-04": "PASS",
+    "app-05": "PASS",
+    "app-06": "FAIL",
+    "apps-12": "PASS",
+    "apps-13": "PASS",
+    "apps-14": "PASS",
+    "apps-15": "PASS",
+    "apps-16": "PASS",
+    "apps-01": "PASS",
+    "apps-02": "PASS",
+    "apps-03": "PASS",
+    "apps-04": "PASS",
+    "apps-05": "PASS",
+    "apps-06": "PASS",
+    "apps-07": "PASS",
+    "apps-08": "PASS",
+    "apps-09": "PASS",
+    "apps-10": "PASS",
+    "apps-11": "PASS",
+    "tools-01": "PASS",
+    "tools-02": "PASS",
+    "tools-03": "PASS",
+    "tools-04": "PASS",
+    "tools-05": "PASS"
+  }
+}

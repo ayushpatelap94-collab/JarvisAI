@@ -1,0 +1,364 @@
+{
+  "suite": "s2_2_characterization",
+  "description": "Pins the CURRENT behaviour of the hard-coded per-app blocks (must pass before and after they are replaced).",
+  "tasks": [
+    {
+      "id": "apps-01",
+      "workflow": "apps",
+      "title": "'open notepad' opens Notepad",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_appear:notepad.exe|Untitled - Notepad",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "open notepad",
+          "expect": {
+            "reply_contains": [
+              "Opening Notepad."
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "notepad.exe"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "apps-02",
+      "workflow": "apps",
+      "title": "'open calculator' opens Calculator",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_appear:ApplicationFrameHost.exe|Calculator",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "open calculator",
+          "expect": {
+            "reply_contains": [
+              "Opening Calculator."
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "calc.exe"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "apps-03",
+      "workflow": "apps",
+      "title": "bare 'calculator' opens Calculator",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_appear:ApplicationFrameHost.exe|Calculator",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "calculator",
+          "expect": {
+            "reply_contains": [
+              "Opening Calculator."
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "calc.exe"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "apps-04",
+      "workflow": "apps",
+      "title": "'open paint' opens Paint",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_appear:mspaint.exe|Untitled - Paint",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "open paint",
+          "expect": {
+            "reply_contains": [
+              "Opening Paint."
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "mspaint.exe"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "apps-05",
+      "workflow": "apps",
+      "title": "'open chrome' opens Chrome",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_appear:chrome.exe|New Tab - Google Chrome",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "open chrome",
+          "expect": {
+            "reply_contains": [
+              "Opening Chrome."
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "start chrome"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "apps-06",
+      "workflow": "apps",
+      "title": "'open vs code' opens VS Code",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_appear:Code.exe|Welcome - Visual Studio Code",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "open vs code",
+          "expect": {
+            "reply_contains": [
+              "Opening VS Code."
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "code"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "apps-07",
+      "workflow": "apps",
+      "title": "'open settings' opens Windows Settings",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_appear:ApplicationFrameHost.exe|Settings",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "open settings",
+          "expect": {
+            "reply_contains": [
+              "Opening Windows Settings."
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "ms-settings"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "apps-08",
+      "workflow": "apps",
+      "title": "'open task manager' opens Task Manager",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_appear:Taskmgr.exe|Task Manager",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "open task manager",
+          "expect": {
+            "reply_contains": [
+              "Opening Task Manager."
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "taskmgr.exe"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "apps-09",
+      "workflow": "apps",
+      "title": "'open file explorer' opens File Explorer",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_appear:explorer.exe|This PC",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "open file explorer",
+          "expect": {
+            "reply_contains": [
+              "Opening File Explorer."
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "explorer.exe"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "apps-10",
+      "workflow": "apps",
+      "title": "'close notepad' when it is not open says so and kills nothing",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.commands:close_app",
+            "returns": null
+          }
+        ]
+      },
+      "steps": [
+        {
+          "say": "close notepad",
+          "expect": {
+            "reply_contains": [
+              "Notepad is not open."
+            ],
+            "effects_exclude": [
+              {
+                "type": "kill"
+              },
+              {
+                "type": "subprocess"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "apps-11",
+      "workflow": "apps",
+      "title": "'open downloads' (folder, legacy block) still opens the Downloads folder",
+      "steps": [
+        {
+          "say": "open downloads",
+          "expect": {
+            "reply_contains": [
+              "Opening Downloads."
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "shell:Downloads"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

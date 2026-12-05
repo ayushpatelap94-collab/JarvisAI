@@ -1,0 +1,208 @@
+{
+  "suite": "s2_tools",
+  "description": "S2: structured, verified tool results (ToolResult/ToolSpec/Registry) and legacy compatibility.",
+  "tasks": [
+    {
+      "id": "tools-01",
+      "workflow": "tools",
+      "title": "window_control focus: verified OK with evidence of the foreground window",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.window_tools:_user32",
+            "fixture": "user32_cooperative"
+          },
+          {
+            "target": "src.tools.window_tools:_find_window",
+            "returns": {
+              "hwnd": 101,
+              "title": "YouTube - Chrome"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "call": "src.core.tool_spec:execute_tool",
+          "args": [
+            "window_control",
+            {
+              "action": "focus",
+              "target": "youtube"
+            }
+          ],
+          "expect": {
+            "reply_contains": [
+              "[OK]",
+              "Switched to YouTube - Chrome."
+            ],
+            "effects_include": [
+              {
+                "type": "win32.SetForegroundWindow"
+              }
+            ],
+            "max_llm_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tools-02",
+      "workflow": "tools",
+      "title": "window_control focus blocked by Windows: UNVERIFIED, never claims success",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.window_tools:_user32",
+            "fixture": "user32_focus_blocked"
+          },
+          {
+            "target": "src.tools.window_tools:_find_window",
+            "returns": {
+              "hwnd": 101,
+              "title": "YouTube - Chrome"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "call": "src.core.tool_spec:execute_tool",
+          "args": [
+            "window_control",
+            {
+              "action": "focus",
+              "target": "youtube"
+            }
+          ],
+          "expect": {
+            "reply_contains": [
+              "[UNVERIFIED]",
+              "focus blocked"
+            ],
+            "reply_not_contains": [
+              "[OK]",
+              "Switched to"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tools-03",
+      "workflow": "tools",
+      "title": "window_control close ignored by the app: UNVERIFIED (window still open)",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.window_tools:_user32",
+            "fixture": "user32_close_ignored"
+          },
+          {
+            "target": "src.tools.window_tools:_find_window",
+            "returns": {
+              "hwnd": 101,
+              "title": "YouTube - Chrome"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "call": "src.core.tool_spec:execute_tool",
+          "args": [
+            "window_control",
+            {
+              "action": "close",
+              "target": "youtube"
+            }
+          ],
+          "expect": {
+            "reply_contains": [
+              "[UNVERIFIED]",
+              "abhi bhi khuli hai"
+            ],
+            "reply_not_contains": [
+              "Closed"
+            ],
+            "effects_include": [
+              {
+                "type": "win32.PostMessageW"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tools-04",
+      "workflow": "tools",
+      "title": "Invalid arguments are rejected before the tool touches any window",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.window_tools:_user32",
+            "fixture": "user32_cooperative"
+          },
+          {
+            "target": "src.tools.window_tools:_find_window",
+            "returns": {
+              "hwnd": 101,
+              "title": "YouTube - Chrome"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "call": "src.core.tool_spec:execute_tool",
+          "args": [
+            "window_control",
+            {
+              "action": "explode"
+            }
+          ],
+          "expect": {
+            "reply_contains": [
+              "[FAILED]",
+              "invalid arguments"
+            ],
+            "no_effects": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "tools-05",
+      "workflow": "tools",
+      "title": "Legacy tool_window_control still returns the exact old message",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.window_tools:_user32",
+            "fixture": "user32_cooperative"
+          },
+          {
+            "target": "src.tools.window_tools:_find_window",
+            "returns": {
+              "hwnd": 101,
+              "title": "YouTube - Chrome"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "call": "src.agent.tool_registry:tool_window_control",
+          "args": [
+            "focus",
+            "youtube"
+          ],
+          "expect": {
+            "reply_regex": "^Switched to YouTube - Chrome\\.$"
+          }
+        }
+      ]
+    }
+  ]
+}

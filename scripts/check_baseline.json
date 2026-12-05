@@ -1,0 +1,64 @@
+{
+  "counts": {
+    "duplicate_def": 0,
+    "hardcoded_drive_path": 12,
+    "placeholder_in_plain_string": 1,
+    "silent_except": 187
+  },
+  "created": "2026-11-08 20:38:57",
+  "per_file": {
+    "duplicate_def": {},
+    "hardcoded_drive_path": {
+      "src/agent/context_builder.py": 1,
+      "src/agent/tool_registry.py": 1,
+      "src/browser.py": 2,
+      "src/commands.py": 3,
+      "src/direct_radio_control.py": 1,
+      "src/file_manager.py": 1,
+      "src/vision.py": 3
+    },
+    "placeholder_in_plain_string": {
+      "scripts/verify_v4.py": 1
+    },
+    "silent_except": {
+      "scripts/check.py": 3,
+      "scripts/s0_safety_net.py": 2,
+      "scripts/verify_v4.py": 1,
+      "src/agent/vision_agent.py": 13,
+      "src/ai_router.py": 2,
+      "src/app_intelligence.py": 15,
+      "src/app_launcher.py": 4,
+      "src/browser.py": 2,
+      "src/camera_utils.py": 1,
+      "src/clipboard_control.py": 1,
+      "src/commands.py": 4,
+      "src/config_loader.py": 1,
+      "src/content_intelligence.py": 12,
+      "src/direct_radio_control.py": 3,
+      "src/explorer_context.py": 8,
+      "src/face_auth.py": 4,
+      "src/file_actions.py": 3,
+      "src/file_manager.py": 5,
+      "src/hud.py": 3,
+      "src/hud_bridge.py": 6,
+      "src/jarvis_state.py": 1,
+      "src/language_bridge.py": 1,
+      "src/laptop_awareness.py": 1,
+      "src/listen.py": 7,
+      "src/live_os_router.py": 2,
+      "src/llm_client.py": 1,
+      "src/main.py": 29,
+      "src/phone_bridge.py": 17,
+      "src/quick_settings_control.py": 1,
+      "src/scoped_query.py": 2,
+      "src/security_guardian.py": 6,
+      "src/speak.py": 2,
+      "src/system_intelligence.py": 3,
+      "src/target_dedupe.py": 2,
+      "src/target_resolver.py": 7,
+      "src/timing_log.py": 1,
+      "src/vision.py": 5,
+      "src/window_control.py": 6
+    }
+  }
+}

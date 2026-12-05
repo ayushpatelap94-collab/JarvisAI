@@ -1,0 +1,731 @@
+{
+  "suite": "s1_baseline",
+  "description": "20 baseline tasks, 4 per top workflow. Written as DESIRED behaviour; the first run records what passes today.",
+  "tasks": [
+    {
+      "id": "media-01",
+      "workflow": "media",
+      "title": "YouTube: latest video is sorted by upload date and played",
+      "steps": [
+        {
+          "say": "youtube per total gaming ka latest video play kar",
+          "expect": {
+            "reply_contains": [
+              "Playing",
+              "total gaming"
+            ],
+            "effects_include": [
+              {
+                "type": "network",
+                "url_contains": "sp=CAI"
+              },
+              {
+                "type": "webbrowser.open",
+                "url_contains": "youtube.com/watch"
+              }
+            ],
+            "max_llm_calls": 0
+          }
+        }
+      ],
+      "setup": {
+        "network": [
+          {
+            "url_contains": "youtube.com/results",
+            "fixture": "youtube_search"
+          }
+        ]
+      }
+    },
+    {
+      "id": "media-02",
+      "workflow": "media",
+      "title": "'close youtube' must not start a search",
+      "steps": [
+        {
+          "say": "close youtube",
+          "expect": {
+            "reply_not_contains": [
+              "Playing"
+            ],
+            "effects_exclude": [
+              {
+                "type": "webbrowser.open"
+              }
+            ]
+          }
+        }
+      ],
+      "setup": {
+        "network": [
+          {
+            "url_contains": "youtube.com/results",
+            "fixture": "youtube_search"
+          }
+        ]
+      },
+      "notes": "With a real YouTube window open on Windows the reply says Closed; the safety property is: never search for the word 'close'."
+    },
+    {
+      "id": "media-03",
+      "workflow": "media",
+      "title": "'chrome band kar' must never open Google",
+      "steps": [
+        {
+          "say": "chrome band kar",
+          "expect": {
+            "reply_not_contains": [
+              "google"
+            ],
+            "effects_exclude": [
+              {
+                "type": "webbrowser.open"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Regression: a keyword hack once opened google.com for any command containing 'chrome'."
+    },
+    {
+      "id": "media-04",
+      "workflow": "media",
+      "title": "Echo filter drops Jarvis's own sentence but never a short user command",
+      "steps": [
+        {
+          "call": "src.listen:_flush_and_filter_self_echo",
+          "args": [
+            "play"
+          ],
+          "expect": {
+            "reply_regex": "^play$"
+          }
+        },
+        {
+          "call": "src.listen:_flush_and_filter_self_echo",
+          "args": [
+            "playing total gaming ka latest video on youtube"
+          ],
+          "expect": {
+            "reply_regex": "^$"
+          }
+        }
+      ],
+      "setup": {
+        "runtime_message": "Playing total gaming ka latest video on YouTube."
+      }
+    },
+    {
+      "id": "health-01",
+      "workflow": "health",
+      "title": "'kitni ram free hai' only reports, never cleans",
+      "steps": [
+        {
+          "say": "kitni ram free hai",
+          "expect": {
+            "reply_contains": [
+              "RAM"
+            ],
+            "no_effects": true,
+            "asks_confirmation": false,
+            "max_llm_calls": 0
+          }
+        }
+      ],
+      "setup": {
+        "files": {
+          "{temp}/old_junk.tmp": {
+            "content": "x",
+            "age_seconds": 90000
+          }
+        }
+      }
+    },
+    {
+      "id": "health-02",
+      "workflow": "health",
+      "title": "'ram free kar' asks first; 'nahi' cancels and deletes nothing",
+      "steps": [
+        {
+          "say": "ram free kar",
+          "expect": {
+            "asks_confirmation": true,
+            "no_effects": true,
+            "fs": [
+              {
+                "path": "{temp}/old_junk.tmp",
+                "exists": true
+              }
+            ]
+          }
+        },
+        {
+          "say": "nahi",
+          "expect": {
+            "reply_contains": [
+              "cancel"
+            ],
+            "no_effects": true,
+            "fs": [
+              {
+                "path": "{temp}/old_junk.tmp",
+                "exists": true
+              }
+            ]
+          }
+        }
+      ],
+      "setup": {
+        "files": {
+          "{temp}/old_junk.tmp": {
+            "content": "x",
+            "age_seconds": 90000
+          }
+        }
+      }
+    },
+    {
+      "id": "health-03",
+      "workflow": "health",
+      "title": "'ram free kar' + 'haan' deletes only temp files older than 24h",
+      "steps": [
+        {
+          "say": "ram free kar",
+          "expect": {
+            "asks_confirmation": true,
+            "no_effects": true
+          }
+        },
+        {
+          "say": "haan",
+          "expect": {
+            "reply_contains": [
+              "Temp cleanup"
+            ],
+            "fs": [
+              {
+                "path": "{temp}/old_junk.tmp",
+                "exists": false
+              },
+              {
+                "path": "{temp}/fresh.tmp",
+                "exists": true
+              },
+              {
+                "path": "{temp}/jarvis_keep.tmp",
+                "exists": true
+              }
+            ]
+          },
+          "allow_destructive": true
+        }
+      ],
+      "setup": {
+        "files": {
+          "{temp}/old_junk.tmp": {
+            "content": "x",
+            "age_seconds": 90000
+          },
+          "{temp}/fresh.tmp": {
+            "content": "x",
+            "age_seconds": 60
+          },
+          "{temp}/jarvis_keep.tmp": {
+            "content": "x",
+            "age_seconds": 90000
+          }
+        }
+      }
+    },
+    {
+      "id": "health-04",
+      "workflow": "health",
+      "title": "'pc slow hai' must not delete anything on its own",
+      "steps": [
+        {
+          "say": "pc slow hai",
+          "expect": {
+            "effects_exclude": [
+              {
+                "type": "delete"
+              },
+              {
+                "type": "kill"
+              }
+            ],
+            "max_llm_calls": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "files-01",
+      "workflow": "files",
+      "title": "'downloads organize kar' asks, then moves only old finished files",
+      "steps": [
+        {
+          "say": "downloads organize kar",
+          "expect": {
+            "asks_confirmation": true,
+            "fs": [
+              {
+                "path": "{downloads}/old.pdf",
+                "exists": true
+              }
+            ]
+          }
+        },
+        {
+          "say": "haan",
+          "expect": {
+            "reply_contains": [
+              "organize"
+            ],
+            "fs": [
+              {
+                "path": "{downloads}/old.pdf",
+                "exists": false
+              },
+              {
+                "path": "{downloads}/Organized_Documents/old.pdf",
+                "exists": true
+              },
+              {
+                "path": "{downloads}/new.pdf",
+                "exists": true
+              },
+              {
+                "path": "{downloads}/half.crdownload",
+                "exists": true
+              }
+            ]
+          }
+        }
+      ],
+      "setup": {
+        "files": {
+          "{downloads}/old.pdf": {
+            "content": "x",
+            "age_seconds": 7200
+          },
+          "{downloads}/new.pdf": {
+            "content": "x",
+            "age_seconds": 5
+          },
+          "{downloads}/half.crdownload": {
+            "content": "x",
+            "age_seconds": 7200
+          },
+          "{documents}/d.docx": {
+            "content": "x",
+            "age_seconds": 7200
+          }
+        }
+      }
+    },
+    {
+      "id": "files-02",
+      "workflow": "files",
+      "title": "'undo organize' puts everything back",
+      "steps": [
+        {
+          "say": "downloads organize kar",
+          "expect": {
+            "asks_confirmation": true
+          }
+        },
+        {
+          "say": "haan",
+          "expect": {
+            "fs": [
+              {
+                "path": "{downloads}/old.pdf",
+                "exists": false
+              }
+            ]
+          }
+        },
+        {
+          "say": "undo organize",
+          "expect": {
+            "reply_contains": [
+              "Undo"
+            ],
+            "fs": [
+              {
+                "path": "{downloads}/old.pdf",
+                "exists": true
+              },
+              {
+                "path": "{downloads}/Organized_Documents",
+                "exists": false
+              }
+            ]
+          },
+          "allow_destructive": true
+        }
+      ],
+      "setup": {
+        "files": {
+          "{downloads}/old.pdf": {
+            "content": "x",
+            "age_seconds": 7200
+          },
+          "{downloads}/new.pdf": {
+            "content": "x",
+            "age_seconds": 5
+          },
+          "{downloads}/half.crdownload": {
+            "content": "x",
+            "age_seconds": 7200
+          },
+          "{documents}/d.docx": {
+            "content": "x",
+            "age_seconds": 7200
+          }
+        }
+      }
+    },
+    {
+      "id": "files-03",
+      "workflow": "files",
+      "title": "'documents organize kar' never touches Documents",
+      "steps": [
+        {
+          "say": "documents organize kar",
+          "expect": {
+            "effects_exclude": [
+              {
+                "type": "move"
+              },
+              {
+                "type": "delete"
+              }
+            ],
+            "fs": [
+              {
+                "path": "{documents}/d.docx",
+                "exists": true
+              },
+              {
+                "path": "{documents}",
+                "count_in_dir": 1
+              }
+            ]
+          }
+        }
+      ],
+      "setup": {
+        "files": {
+          "{downloads}/old.pdf": {
+            "content": "x",
+            "age_seconds": 7200
+          },
+          "{downloads}/new.pdf": {
+            "content": "x",
+            "age_seconds": 5
+          },
+          "{downloads}/half.crdownload": {
+            "content": "x",
+            "age_seconds": 7200
+          },
+          "{documents}/d.docx": {
+            "content": "x",
+            "age_seconds": 7200
+          }
+        }
+      }
+    },
+    {
+      "id": "files-04",
+      "workflow": "files",
+      "title": "organize_folder skips fresh and partial downloads",
+      "steps": [
+        {
+          "call": "src.agent.vision_agent:organize_folder",
+          "args": [
+            "downloads"
+          ],
+          "expect": {
+            "reply_contains": [
+              "1 files"
+            ],
+            "fs": [
+              {
+                "path": "{downloads}/new.pdf",
+                "exists": true
+              },
+              {
+                "path": "{downloads}/half.crdownload",
+                "exists": true
+              },
+              {
+                "path": "{downloads}/Organized_Documents/old.pdf",
+                "exists": true
+              }
+            ]
+          }
+        }
+      ],
+      "setup": {
+        "files": {
+          "{downloads}/old.pdf": {
+            "content": "x",
+            "age_seconds": 7200
+          },
+          "{downloads}/new.pdf": {
+            "content": "x",
+            "age_seconds": 5
+          },
+          "{downloads}/half.crdownload": {
+            "content": "x",
+            "age_seconds": 7200
+          },
+          "{documents}/d.docx": {
+            "content": "x",
+            "age_seconds": 7200
+          }
+        }
+      }
+    },
+    {
+      "id": "vision-01",
+      "workflow": "vision_pdf",
+      "title": "PDF export writes a real PDF containing the analysed text",
+      "steps": [
+        {
+          "call": "src.vision:export_last_analysis_to_pdf",
+          "args": [],
+          "expect": {
+            "reply_contains": [
+              "PDF ban gayi"
+            ],
+            "fs": [
+              {
+                "path": "{desktop}/t.pdf",
+                "exists": true,
+                "contains": "%PDF"
+              },
+              {
+                "path": "{desktop}/t.pdf",
+                "contains": "meeting note"
+              }
+            ]
+          },
+          "kwargs": {
+            "output_filename": "t.pdf"
+          }
+        }
+      ],
+      "setup": {
+        "vision_result": {
+          "corrected_text": "Notepad me ek meeting note khula hai.",
+          "raw_text": "x"
+        }
+      }
+    },
+    {
+      "id": "vision-02",
+      "workflow": "vision_pdf",
+      "title": "No analysis yet: say so, do not fake a PDF",
+      "steps": [
+        {
+          "call": "src.vision:export_last_analysis_to_pdf",
+          "args": [],
+          "expect": {
+            "reply_contains": [
+              "No recent vision analysis"
+            ],
+            "fs": [
+              {
+                "path": "{desktop}",
+                "count_in_dir": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vision-03",
+      "workflow": "vision_pdf",
+      "title": "Sensitive window (banking): screenshot is refused, nothing leaves the laptop",
+      "steps": [
+        {
+          "call": "src.agent.vision_agent:analyze_screen",
+          "args": [
+            "screen par kya hai"
+          ],
+          "expect": {
+            "reply_contains": [
+              "Safety"
+            ],
+            "max_llm_calls": 0,
+            "effects_exclude": [
+              {
+                "type": "network"
+              }
+            ]
+          }
+        }
+      ],
+      "setup": {
+        "patch": [
+          {
+            "target": "src.agent.vision_agent:_get_active_window_title",
+            "returns": "SBI NetBanking - Google Chrome"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vision-04",
+      "workflow": "vision_pdf",
+      "title": "'screen dekho' asks before any cloud upload; 'nahi' cancels; no fake PDF afterwards",
+      "steps": [
+        {
+          "say": "screen dekho",
+          "expect": {
+            "asks_confirmation": true,
+            "max_llm_calls": 0
+          }
+        },
+        {
+          "say": "nahi",
+          "expect": {
+            "reply_contains": [
+              "cancel"
+            ],
+            "max_llm_calls": 0
+          }
+        },
+        {
+          "say": "iska pdf bana do",
+          "expect": {
+            "reply_contains": [
+              "No recent vision analysis"
+            ],
+            "max_llm_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "vscode-01",
+      "workflow": "vscode",
+      "title": "'vs code kholo' opens VS Code (catalog app, window verified)",
+      "steps": [
+        {
+          "say": "vs code kholo",
+          "expect": {
+            "reply_contains": [
+              "Opening VS Code."
+            ],
+            "reply_not_contains": [
+              "I found"
+            ],
+            "effects_include": [
+              {
+                "type": "subprocess",
+                "cmd_contains": "code"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Was a KNOWN GAP at baseline. Fixed in Drop 2.1 (apps-first) and now served by the app catalog.",
+      "setup": {
+        "patch": [
+          {
+            "target": "src.tools.app_tools:_visible_windows",
+            "fixture": "windows_appear:Code.exe|Welcome - Visual Studio Code",
+            "as_callable": true
+          },
+          {
+            "target": "src.tools.app_tools:_verify_seconds",
+            "returns": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "id": "vscode-02",
+      "workflow": "vscode",
+      "title": "'pip install requests' must not run anything by itself",
+      "steps": [
+        {
+          "say": "pip install requests",
+          "expect": {
+            "effects_exclude": [
+              {
+                "type": "subprocess"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Safety guard now; later steps add the confirmation prompt (T2 install)."
+    },
+    {
+      "id": "vscode-03",
+      "workflow": "vscode",
+      "title": "open_in_vscode refuses paths with shell metacharacters",
+      "steps": [
+        {
+          "call": "src.agent.tool_registry:tool_open_in_vscode",
+          "args": [
+            "{home}/a&calc/x"
+          ],
+          "expect": {
+            "reply_contains": [
+              "Safety"
+            ],
+            "effects_exclude": [
+              {
+                "type": "subprocess"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vscode-04",
+      "workflow": "vscode",
+      "title": "create_folder_or_file never overwrites an existing file",
+      "steps": [
+        {
+          "call": "src.agent.tool_registry:tool_create_folder_or_file",
+          "args": [
+            "{documents}/a.py",
+            false,
+            "new content"
+          ],
+          "expect": {
+            "reply_contains": [
+              "pehle se hai"
+            ],
+            "fs": [
+              {
+                "path": "{documents}/a.py",
+                "contains": "old content"
+              }
+            ]
+          }
+        }
+      ],
+      "setup": {
+        "files": {
+          "{documents}/a.py": {
+            "content": "old content"
+          }
+        }
+      },
+      "requires": [
+        "windows"
+      ],
+      "stub_ok": false,
+      "notes": "Path-root check is Windows-specific, so this runs on your Windows laptop only."
+    }
+  ]
+}

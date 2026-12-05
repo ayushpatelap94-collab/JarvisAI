@@ -1,0 +1,25 @@
+{
+  "filesystem_requests": [
+    {
+      "pattern": "^(?:can you\\s+|could you\\s+)?(?:please\\s+)?(?:find|search|locate)(?:\\s+for)?\\s+(?:my\\s+)?(?P<target>.+?)\\s+(?P<kind>file|folder|directory)$",
+      "kind_map": {
+        "directory": "folder"
+      }
+    },
+    {
+      "pattern": "^(?P<target>.+?)\\s+(?P<kind>folder|directory)\\s+(?:in|inside|using)\\s+(?:the\\s+)?(?:file manager|explorer)$",
+      "kind_map": {
+        "directory": "folder"
+      }
+    },
+    {
+      "pattern": "^(?:find|search|locate)\\s+(?:(?:in|on)\\s+)?(?:my\\s+)?(?:computer|pc|laptop)(?:\\s+(?:for|about))?\\s+(?P<target>.+)$",
+      "kind": "any"
+    }
+  ],
+  "recent_pdf_location": [
+    "^(?:where|what)\\s+(?:is|was)\\s+(?:the\\s+)?(?:path|location)\\s+(?:of|for)\\s+(?:the\\s+)?(?:last|recent)\\s+(?:exported\\s+)?pdf\\??$",
+    "^(?:show|tell me)\\s+(?:the\\s+)?(?:path|location)\\s+(?:of|for)\\s+(?:the\\s+)?(?:last|recent)\\s+(?:exported\\s+)?pdf\\??$",
+    "^(?:where did I save|where is)\\s+(?:the\\s+)?(?:last|recent)\\s+(?:exported\\s+)?pdf\\??$"
+  ]
+}

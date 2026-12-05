@@ -1,0 +1,69 @@
+chrome-profile/
+android_companion/.gradle/
+android_companion/build/
+android_companion/app/build/
+__pycache__/
+*.pyc
+logs/
+screenshot/
+backup/
+archive_tests/
+vosk-model/
+
+# --- JarvisAI Phase 1 (managed by s0_safety_net.py) ---
+# secrets
+.env
+.env.*
+!.env.example
+
+*.key
+*.pem
+# personal data and runtime state
+src/memory.json
+src/conversation_history.json
+data/
+logs/
+models/
+*.pkl
+*.npy
+*.npz
+*.db
+*.sqlite
+*.sqlite3
+*.wav
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# eval output (baseline/ is tracked on purpose)
+tests/eval/reports/
+tests/eval/.sandbox/
+
+# --- JarvisAI Public Release / GitHub Safety ---
+config/owner_private.json
+face_data/face_model.yml
+face_data/*.jpg
+face_data/*.jpeg
+face_data/*.png
+face_data/dataset/
+face_data/samples/
+live_screen.jpg
+*.zip
+*.bak
+*.bak_*
+_backup_batch*/
+backups_dead_code/
+audit_*.txt
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# --- Root Scratch & Internal Drop Notes ---
+.vscode/
+importtime.txt
+live_audit_report.txt
+Jarvis AI V15.4 Binary PDF Verification Test - Passed 100%
+PHASE1_DROP*_README.md
+PROJECT_STATUS_V15_3.md
+requirements_freeze.txt

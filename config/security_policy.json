@@ -1,0 +1,195 @@
+{
+  "external_cloud_calls_enabled": true,
+  "action_tiers": {
+    "auto_allow": [
+      "read",
+      "search",
+      "window_switch",
+      "window_close"
+    ],
+    "require_confirmation": [
+      "delete",
+      "overwrite",
+      "kill",
+      "shell",
+      "system_modify"
+    ],
+    "blocked": [
+      "blocked",
+      "protected_path_access"
+    ]
+  },
+  "default_tool_action": "system_modify",
+  "path_argument_keys": [
+    "path",
+    "source",
+    "destination",
+    "target_path"
+  ],
+  "blocked_path_message": "Blocked by the configured protected-path policy.",
+  "blocked_action_message": "The requested action is blocked by the configured security policy.",
+  "confirmation_message_template": "The action '{action}' requires explicit confirmation before execution.",
+  "tool_action_map": {
+    "window_control": {
+      "focus": "window_switch",
+      "minimize": "window_switch",
+      "maximize": "window_switch",
+      "restore": "window_switch",
+      "close": "window_close"
+    },
+    "open_item": "read",
+    "inspect_explorer": "read",
+    "search_local_files": "search",
+    "open_in_vscode": "read",
+    "open_website": "read",
+    "play_on_youtube": "read",
+    "describe_self": "read",
+    "open_app": "window_switch",
+    "create_folder_or_file": "system_modify",
+    "delete": "delete",
+    "overwrite": "overwrite",
+    "shell": "shell"
+  },
+  "protected_path_patterns": [
+    "(?:^|[\\\\/])\\.env(?:\\.[^\\\\/]*)?(?:$|[\\\\/])",
+    "(?:^|[\\\\/])\\.ssh(?:[\\\\/]|$)",
+    "(?:^|[\\\\/])face_data(?:[\\\\/]|$)",
+    "(?i)(?:^|[\\\\/])[^\\\\/]*(?:credential|password|secret|private[ _-]?key|recovery[ _-]?code)[^\\\\/]*(?:$|[\\\\/])",
+    "(?:^|[\\\\/])(?:Login Data|Cookies|Web Data|Local State)(?:$|[\\\\/])",
+    "(?:^|[\\\\/])(?:logins\\.json|key4\\.db|signons\\.sqlite)(?:$|[\\\\/])",
+    "(?:^|[\\\\/])(?:credentials|credential store|passwords)(?:[\\\\/]|$)"
+  ],
+  "protected_reference_patterns": [
+    "(?i)(?:^|[\\s\\\"'/\\\\])\\.env(?:\\.[^\\s\\\"'/\\\\]+)?(?:$|[\\s\\\"'/\\\\])",
+    "(?i)(?:^|[\\s\\\"'/\\\\])\\.ssh(?:$|[\\s\\\"'/\\\\])",
+    "(?i)(?:^|[\\s\\\"'/\\\\])face_data(?:$|[\\s\\\"'/\\\\])"
+  ],
+  "protected_mutation_roots": [
+    "${PROJECT_ROOT}",
+    "${PROJECT_ROOT}/data",
+    "${PROJECT_ROOT}/face_data",
+    "${WINDIR}",
+    "${ProgramFiles}",
+    "${ProgramFiles(x86)}",
+    "${ProgramData}",
+    "${APPDATA}",
+    "${LOCALAPPDATA}"
+  ],
+  "allowed_creation_roots": [
+    "${USERPROFILE}",
+    "${PROJECT_ROOT}"
+  ],
+  "security_quarantine_path": "${PROJECT_ROOT}/data/security_quarantine",
+  "protected_exact_paths": [
+    "${USERPROFILE}",
+    "${USERPROFILE}/Desktop",
+    "${USERPROFILE}/Documents",
+    "${USERPROFILE}/Downloads",
+    "${USERPROFILE}/Pictures",
+    "${USERPROFILE}/Videos",
+    "${USERPROFILE}/Music"
+  ],
+  "protect_drive_roots": true,
+  "allow_non_system_drive_root_creation": true,
+  "system_drive_environment_key": "SystemDrive",
+  "creation_blocked_extensions": [
+    ".exe",
+    ".bat",
+    ".cmd",
+    ".ps1",
+    ".vbs",
+    ".js",
+    ".jse",
+    ".wsf",
+    ".lnk",
+    ".msi",
+    ".scr",
+    ".dll",
+    ".reg",
+    ".com"
+  ],
+  "excluded_directory_names": [
+    "$recycle.bin",
+    "system volume information",
+    "windows",
+    "program files",
+    "program files (x86)",
+    "programdata",
+    "appdata",
+    ".ssh",
+    "face_data",
+    "node_modules",
+    "chrome-profile",
+    "security_quarantine",
+    ".git",
+    ".hg",
+    ".svn",
+    "__pycache__",
+    ".venv",
+    "venv",
+    "env",
+    ".cache",
+    "cache",
+    "temp",
+    "tmp",
+    "backup"
+  ],
+  "excluded_path_patterns": [
+    "(?i)(?:^|[\\\\/])(?:data|logs|backup)(?:[\\\\/]|$)",
+    "(?i)(?:^|[\\\\/])__pycache__(?:[\\\\/]|$)",
+    "(?i)(?:^|[\\\\/])jarvis\\.lock$",
+    "(?i)\\.(?:sqlite3(?:-wal|-shm)?|log|pyc|tmp)$"
+  ],
+  "redaction_patterns": [
+    {
+      "name": "private_key",
+      "pattern": "-----BEGIN [^-\\n]*PRIVATE KEY-----.*?-----END [^-\\n]*PRIVATE KEY-----",
+      "replacement": "[REDACTED PRIVATE KEY]",
+      "flags": "is"
+    },
+    {
+      "name": "credential_assignment",
+      "pattern": "\\b(password|passwd|pwd|api[_ -]?key|access[_ -]?token|refresh[_ -]?token|client[_ -]?secret|secret)\\b(\\s*[:=]\\s*)([^\\s,;]{4,})",
+      "replacement": "\\1\\2[REDACTED]",
+      "flags": "i"
+    },
+    {
+      "name": "bearer_token",
+      "pattern": "\\bBearer\\s+[A-Za-z0-9._~+/-]{16,}={0,2}",
+      "replacement": "Bearer [REDACTED]",
+      "flags": "i"
+    },
+    {
+      "name": "jwt",
+      "pattern": "\\beyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\b",
+      "replacement": "[REDACTED TOKEN]",
+      "flags": "i"
+    },
+    {
+      "name": "groq_key",
+      "pattern": "\\bgsk_[A-Za-z0-9]{20,}\\b",
+      "replacement": "[REDACTED API KEY]",
+      "flags": "i"
+    }
+  ],
+  "protected_text_patterns": [
+    {
+      "name": "private_path",
+      "pattern": "(?i)(?:[A-Z]:[\\\\/]|\\\\\\\\)[^\\s\\\"'<>|]*?(?:\\.env(?:\\.[^\\\\/\\s\\\"'<>|]+)?|\\.ssh(?:[\\\\/][^\\s\\\"'<>|]*)?|face_data(?:[\\\\/][^\\s\\\"'<>|]*)?|(?:Login Data|Cookies|Web Data|Local State))[^\\s\\\"'<>|]*",
+      "replacement": "[REDACTED PROTECTED PATH]"
+    }
+  ],
+  "privacy_sensitive_window_patterns": {
+    "title": [
+      "(?i)password|passphrase|credential|private key|sign.?in|log.?in|payment|banking|wallet|secret|\\b\\.env\\b|\\.env\\b"
+    ],
+    "process": [
+      "(?i)password|credential|vault|wallet|banking"
+    ]
+  },
+  "privacy_warning": "Screen capture paused because the active window appears privacy-sensitive. Nothing was uploaded.",
+  "black_frame_warning": "Screen capture remained nearly black after retry. Nothing was uploaded.",
+  "blocked_app_patterns": [
+    "(?i)tor browser"
+  ]
+}

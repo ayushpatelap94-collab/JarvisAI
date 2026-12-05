@@ -1,0 +1,28 @@
+{
+  "vs code": [
+    "visual studio code",
+    "code.exe"
+  ],
+  "vscode": [
+    "visual studio code",
+    "code.exe"
+  ],
+  "visual studio": [
+    "visual studio code",
+    "code.exe"
+  ],
+  "chrome": [
+    "google chrome",
+    "chrome.exe"
+  ],
+  "explorer": [
+    "file explorer",
+    "explorer.exe",
+    "cabinetwclass"
+  ],
+  "file explorer": [
+    "file explorer",
+    "explorer.exe",
+    "cabinetwclass"
+  ]
+}

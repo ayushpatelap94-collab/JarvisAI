@@ -1,0 +1,393 @@
+{
+  "app_aliases": {
+    "visual studio code": [
+      "vs code",
+      "vscode",
+      "code",
+      "code.exe"
+    ],
+    "google chrome": [
+      "chrome",
+      "chrome.exe",
+      "browser"
+    ],
+    "file explorer": [
+      "explorer",
+      "windows explorer",
+      "explorer.exe"
+    ]
+  },
+  "window_command_prefixes": [
+    "switch to",
+    "switch",
+    "focus on",
+    "focus",
+    "activate",
+    "minimize",
+    "minimise",
+    "maximize",
+    "maximise",
+    "restore"
+  ],
+  "target_type_suffix_aliases": {
+    "window": [
+      "window",
+      "windows"
+    ],
+    "folder": [
+      "folder",
+      "directory"
+    ],
+    "file": [
+      "file",
+      "document"
+    ],
+    "app": [
+      "app",
+      "application",
+      "program"
+    ]
+  },
+  "file_explorer_canonical_name": "file explorer",
+  "phonetic_groups": {
+    "1": "bpfv",
+    "2": "cgjkqsxz",
+    "3": "dt",
+    "4": "l",
+    "5": "mn",
+    "6": "r"
+  },
+  "window_action_aliases": {
+    "maximize": [
+      "maximise",
+      "fullscreen",
+      "full_screen",
+      "full screen"
+    ],
+    "minimize": [
+      "minimise"
+    ],
+    "restore": [
+      "normal"
+    ],
+    "focus": [
+      "switch",
+      "activate"
+    ],
+    "close": [
+      "band"
+    ]
+  },
+  "window_actions": [
+    "focus",
+    "minimize",
+    "maximize",
+    "restore",
+    "close"
+  ],
+  "drive_target_terms": [
+    "drive",
+    "volume",
+    "disk"
+  ],
+  "vscode_cli_command": "code",
+  "window_switch_actions": [
+    "focus"
+  ],
+  "current_window_aliases": [
+    "",
+    "this",
+    "current",
+    "current window",
+    "this window",
+    "active",
+    "foreground"
+  ],
+  "window_title_display_max_chars": 70,
+  "window_default_wait_timeout_sec": 0.65,
+  "window_active_wait_timeout_sec": 0.75,
+  "window_secondary_wait_timeout_sec": 0.55,
+  "window_fallback_wait_timeout_sec": 0.45,
+  "window_wait_interval_sec": 0.04,
+  "window_foreground_delay_sec": 0.12,
+  "list_open_windows_default_limit": 8,
+  "list_open_windows_max_limit": 12,
+  "window_discovery_limit": 25,
+  "minimum_close_target_token_chars": 3,
+  "close_target_strip_pattern": "\\b(folder|file|window|app|application)\\b",
+  "close_except_ignore_terms": [
+    "aur",
+    "and",
+    "chhodkar",
+    "chhod",
+    "kar",
+    "ke",
+    "ko",
+    "sab",
+    "all",
+    "band",
+    "close",
+    "except",
+    "leave",
+    "leaving",
+    "only",
+    "keep"
+  ],
+  "always_keep_window_patterns": [
+    "(?i)jarvis hud",
+    "(?i)powershell",
+    "(?i)cmd",
+    "(?i)terminal"
+  ],
+  "ignored_window_class_patterns": [
+    "(?i)^(?:progman|workerw|shell_traywnd)$"
+  ],
+  "ignored_query_terms": [
+    "the",
+    "window",
+    "screen",
+    "app",
+    "ko",
+    "se",
+    "tu",
+    "to",
+    "current",
+    "active",
+    "isko",
+    "use"
+  ],
+  "ignored_window_title_patterns": [
+    "(?i)jarvis hud",
+    "(?i)^program manager$"
+  ],
+  "ignored_process_patterns": [
+    "(?i)pythonw"
+  ],
+  "file_explorer_classes": [
+    "cabinetwclass",
+    "explorewclass"
+  ],
+  "metadata_fields": [
+    "ProductName",
+    "FileDescription"
+  ],
+  "file_explorer_title_suffix_pattern": "\\s+(?:file|windows)\\s+explorer\\s*$",
+  "minimum_window_candidate_score": 0.75,
+  "fuzzy_match_threshold": 0.75,
+  "phonetic_match_score": 0.88,
+  "text_match_scoring": {
+    "exact_score": 100.0,
+    "compact_exact_score": 99.0,
+    "short_alias_max_chars": 3,
+    "phrase_min_chars": 4,
+    "phrase_containment_score": 94.0,
+    "reverse_containment_score": 82.0,
+    "prefix_score": 90.0,
+    "reverse_prefix_score": 80.0,
+    "single_token_min_chars": 4,
+    "single_token_typo_thresholds": [
+      0.9,
+      0.82,
+      0.74
+    ],
+    "single_token_typo_scores": [
+      95.0,
+      89.0,
+      78.0
+    ],
+    "single_token_ratio_multiplier": 68.0,
+    "multi_token_weights": {
+      "ratio": 58.0,
+      "overlap": 18.0,
+      "coverage": 24.0
+    },
+    "multi_token_high_ratio_threshold": 0.9,
+    "multi_token_high_ratio_score": 93.0,
+    "multi_token_coverage_threshold": 0.5,
+    "multi_token_medium_ratio_threshold": 0.84,
+    "multi_token_medium_ratio_score": 88.0
+  },
+  "file_search_fuzzy_thresholds": [
+    0.9,
+    0.82,
+    0.74
+  ],
+  "file_search_fuzzy_scores": [
+    650,
+    500,
+    320
+  ],
+  "file_search_min_fuzzy_query_chars": 3,
+  "file_content_fuzzy_min_chars": 4,
+  "file_content_fuzzy_threshold": 0.82,
+  "executable_match_min_similarity": 0.74,
+  "app_search_min_score": 45.0,
+  "app_meaningful_alias_min_chars": 4,
+  "app_dedupe_min_score": 90.0,
+  "minimum_file_candidate_score": 0.45,
+  "minimum_direct_context_score": 0.65,
+  "minimum_special_folder_score": 0.89,
+  "automatic_resolution_threshold": 0.87,
+  "automatic_resolution_gap": 5.0,
+  "very_strong_match_threshold": 0.96,
+  "very_strong_match_gap": 3.0,
+  "single_clear_window_threshold": 0.75,
+  "minimum_resolver_candidate_score": 0.6,
+  "minimum_top_candidate_score": 0.7,
+  "local_workspace_match_threshold": 0.9,
+  "file_index_auto_threshold": 0.92,
+  "indexed_launcher_min_score": 8200,
+  "indexed_launcher_score_scale": 100,
+  "indexed_launcher_max_score": 0.99,
+  "container_suppression_margin": 2.0,
+  "type_mismatch_penalty": 35.0,
+  "special_folder_aliases": {
+    "jarvis": "${PROJECT_ROOT}",
+    "jarvis ai": "${PROJECT_ROOT}",
+    "jarvisai": "${PROJECT_ROOT}",
+    "jarvis folder": "${PROJECT_ROOT}",
+    "jarvis file": "${PROJECT_ROOT}",
+    "src": "${PROJECT_ROOT}/src",
+    "src folder": "${PROJECT_ROOT}/src",
+    "source": "${PROJECT_ROOT}/src",
+    "source folder": "${PROJECT_ROOT}/src",
+    "backup": "${PROJECT_ROOT}/backup",
+    "desktop": "${KNOWN_FOLDER:desktop}",
+    "documents": "${KNOWN_FOLDER:documents}",
+    "downloads": "${KNOWN_FOLDER:downloads}",
+    "pictures": "${KNOWN_FOLDER:pictures}",
+    "photos": "${KNOWN_FOLDER:pictures}",
+    "videos": "${KNOWN_FOLDER:videos}",
+    "music": "${KNOWN_FOLDER:music}"
+  },
+  "screen_context_folder_aliases": [
+    "jarvis",
+    "jarvis ai",
+    "jarvisai",
+    "jarvis folder",
+    "src",
+    "src folder",
+    "source",
+    "source folder",
+    "backup"
+  ],
+  "project_folder_aliases": [
+    "jarvis ai",
+    "jarvisai",
+    "jarvis folder"
+  ],
+  "project_name_aliases": [
+    "jarvis"
+  ],
+  "known_folder_aliases": {
+    "desktop": "desktop",
+    "documents": "documents",
+    "document": "documents",
+    "docs": "documents",
+    "downloads": "downloads",
+    "download": "downloads",
+    "pictures": "pictures",
+    "picture": "pictures",
+    "photos": "pictures",
+    "videos": "videos",
+    "video": "videos",
+    "music": "music",
+    "song": "music",
+    "songs": "music"
+  },
+  "known_folder_registry_values": {
+    "desktop": [
+      "Desktop"
+    ],
+    "documents": [
+      "Personal"
+    ],
+    "downloads": [
+      "{374DE290-123F-4565-9164-39C4925E467B}"
+    ],
+    "pictures": [
+      "My Pictures"
+    ],
+    "videos": [
+      "My Video"
+    ],
+    "music": [
+      "My Music"
+    ]
+  },
+  "known_folder_registry_path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders",
+  "vision_search_folders": [
+    "downloads",
+    "desktop",
+    "pictures",
+    "project"
+  ],
+  "vision_image_file_patterns": [
+    "*.jpg",
+    "*.jpeg",
+    "*.png",
+    "*.webp"
+  ],
+  "window_wait_timeout_sec": 0.5,
+  "window_wait_interval_sec": 0.04,
+  "window_close_wait_timeout_sec": 0.6,
+  "window_foreground_delay_sec": 0.12,
+  "numbered_selection": {
+    "prefixes": [
+      "switch to",
+      "go to",
+      "open",
+      "select",
+      "choose",
+      "pick"
+    ],
+    "result_selection_prefixes": [
+      "open",
+      "select",
+      "choose",
+      "pick"
+    ],
+    "result_labels": [
+      "result",
+      "results",
+      "option",
+      "item"
+    ],
+    "qualifier_words": [
+      "number",
+      "one",
+      "result",
+      "option",
+      "item"
+    ],
+    "ordinal_words": {
+      "first": 1,
+      "second": 2,
+      "third": 3,
+      "fourth": 4
+    },
+    "numeric_ordinal_suffixes": {
+      "1": "st",
+      "2": "nd",
+      "3": "rd",
+      "4": "th"
+    },
+    "window_open_selection_action": "focus",
+    "allow_bare_selection": true,
+    "context_ttl_sec": 120,
+    "display_limit": 4
+  },
+  "window_title_tie_break_bonus": 2.0,
+  "window_switch_active_tie_break_penalty": 3.0,
+  "window_switch_tie_score_tolerance": 5.0,
+  "search_excluded_dirs": [
+    "Sdk",
+    "node_modules",
+    ".git",
+    "__pycache__",
+    ".venv",
+    "build-tools",
+    "sources"
+  ],
+  "search_min_relevance_score": 180
+}
