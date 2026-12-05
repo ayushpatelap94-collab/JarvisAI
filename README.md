@@ -1,4 +1,4 @@
-# JarvisAI ? Modular Local-First Python Voice Assistant
+# JarvisAI - Modular Local-First Python Voice Assistant
 
 JarvisAI is a Windows-based Python AI assistant built around a lightweight, modular architecture. It combines fast cloud LLM responses with local CPU-friendly components for voice detection, wake-word activation, semantic document search (RAG), companion memory, desktop automation, and live browser control.
 
@@ -58,10 +58,10 @@ python -m src.main
 | **Desktop & Browser** | `"open notepad"`, `"switch to chrome"`, `"maximize chrome"`, `"close current tab"`, `"take screenshot"` |
 
 ### Optional Environment Flags
-- `JARVIS_WAKE_WORD=0` ? disable wake-word standby and use continuous listening.
-- `JARVIS_WAKE_THRESHOLD=0.32` ? adjust wake-word sensitivity (lower = easier to trigger).
-- `JARVIS_WEB_HEADLESS=1` ? run Playwright Web Agent headlessly.
-- `JARVIS_TTS_ENGINE=edge` ? switch TTS from default offline `pyttsx3` to `edge-tts`.
+- `JARVIS_WAKE_WORD=0` - disable wake-word standby and use continuous listening.
+- `JARVIS_WAKE_THRESHOLD=0.32` - adjust wake-word sensitivity (lower = easier to trigger).
+- `JARVIS_WEB_HEADLESS=1` - run Playwright Web Agent headlessly.
+- `JARVIS_TTS_ENGINE=edge` - switch TTS from default offline `pyttsx3` to `edge-tts`.
 
 ## Running Tests
 
