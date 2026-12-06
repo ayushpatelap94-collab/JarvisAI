@@ -198,9 +198,9 @@ def analyze_image_or_handwriting(image_path=None, from_camera=False, custom_prom
                             }
                         ],
                         "temperature": 0.2,
-                        "max_tokens": 800,
+                        "max_tokens": 1600,
                     },
-                    timeout=10.0,
+                    timeout=18.0,
                 )
                 if resp.status_code == 200:
                     reply = resp.json()["choices"][0]["message"]["content"].strip()

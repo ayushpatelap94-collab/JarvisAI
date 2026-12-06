@@ -160,11 +160,12 @@ def fast_chat(model=None, messages=None, think=False, keep_alive="10m", options=
                 }
                 if "gpt-oss" in groq_model or "qwen3" in groq_model:
                     payload["reasoning_effort"] = "low"
+                    payload["max_tokens"] = max(max_tok, 512)
                 resp = _SESSION.post(
                     "https://api.groq.com/openai/v1/chat/completions",
                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
                     json=payload,
-                    timeout=5.0,
+                    timeout=12.0,
                 )
                 if resp.status_code == 400 and "reasoning_effort" in payload:
                     del payload["reasoning_effort"]
@@ -172,7 +173,7 @@ def fast_chat(model=None, messages=None, think=False, keep_alive="10m", options=
                         "https://api.groq.com/openai/v1/chat/completions",
                         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
                         json=payload,
-                        timeout=5.0,
+                        timeout=12.0,
                     )
                 if resp.status_code == 200:
                     reply = (resp.json()["choices"][0]["message"].get("content") or "").strip()

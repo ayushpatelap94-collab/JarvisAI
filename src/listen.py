@@ -2313,6 +2313,9 @@ _STT_FIX_RULES = (
     (re.compile(r"\b(ives|ayus|aayus|aayush)\s+pat[ie]l\b", re.IGNORECASE), "Ayush Patel"),
     (re.compile(r"\bjarvish\b", re.IGNORECASE), "Jarvis"),
     (re.compile(r"\b(open|close|switch\s+to|maximize|minimize|focus)\s*,?\s*not\s+bad\b", re.IGNORECASE), r"\1 notepad"),
+    (re.compile(r"\b(world|grandmaster|fide|gotham|gautam|gukesh|magnus|carlsen|anand|play|playing)\s+chase\b", re.IGNORECASE), r"\1 chess"),
+    (re.compile(r"\bchase\s+(champion|championship|player|players|game|board|match|tournament|rating|elo|grandmaster|world\s+champion)\b", re.IGNORECASE), r"chess \1"),
+    (re.compile(r"\b(?:kukes[-\s]?d|gokestee|gokesh\s*d?)\b", re.IGNORECASE), "Gukesh D"),
 )
 
 

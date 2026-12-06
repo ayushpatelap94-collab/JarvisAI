@@ -102,7 +102,7 @@ def analyze_screen(question: str = "Describe what is currently on my screen and 
                     {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64_img}"}},
                 ]}],
                 "temperature": 0.2,
-                "max_tokens": 400,
+                "max_tokens": 1000,
             }
             req = urllib.request.Request(
                 "https://api.groq.com/openai/v1/chat/completions",

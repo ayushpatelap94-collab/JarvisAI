@@ -1399,7 +1399,7 @@ def understand_command(user_command):
 
             options={
                 "temperature": 0.0,
-                "num_predict": 100
+                "num_predict": 250
             }
         )
 
