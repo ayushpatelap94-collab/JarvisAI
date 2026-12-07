@@ -129,9 +129,46 @@ USER COMMAND: {cmd}"""
 
 
 
+_TOOL_INTENT_PATTERN = None
+
+
+def _has_tool_or_os_intent(command: str) -> bool:
+    """Fast local gate so plain chat skips the extra agent-router Groq call."""
+    global _TOOL_INTENT_PATTERN
+    text = str(command or "").strip()
+    if not text:
+        return False
+    if _TOOL_INTENT_PATTERN is None:
+        import re as _re
+        _TOOL_INTENT_PATTERN = _re.compile(
+            r"\b("
+            r"open|close|launch|start|run|execute|stop|kill|quit|"
+            r"find|locate|search|lookup|browse|visit|google|youtube|play|pause|resume|"
+            r"website|site|url|link|tab|tabs|window|windows|browser|chrome|edge|vscode|code|notepad|calc|calculator|explorer|spotify|"
+            r"minimi[sz]e|maximi[sz]e|restore|focus|switch|snap|"
+            r"organi[sz]e|sort|clean|cleanup|tidy|undo|"
+            r"file|files|folder|folders|dir|directory|download|downloads|desktop|document|documents|pictures|videos|music|drive|path|pdf|doc|docx|txt|csv|rag|index|knowledge|"
+            r"create|make|rename|copy|move|delete|remove|trash|save|write|append|edit|export|extract|zip|unzip|"
+            r"note|notes|todo|todos|task|tasks|remind|reminder|reminders|timer|alarm|schedule|routine|routines|"
+            r"screen|screenshot|capture|camera|webcam|photo|image|picture|analy[sz]e|inspect|ocr|vision|"
+            r"click|scroll|type|press|hotkey|shortcut|clipboard|paste|"
+            r"volume|brightness|wifi|wi-fi|bluetooth|hotspot|airplane|flight|battery|charge|charging|mute|unmute|night\s*light|energy\s*saver|power|lock|shutdown|shut\s*down|restart|reboot|"
+            r"scan|quarantine|isolate|security|guardian|threat|malware|virus|"
+            r"send|sms|message|text|call|phone|whatsapp|email|mail|notify|"
+            r"cpu|ram|gpu|disk|storage|memory|remember|forget|architecture|skill|hud|dashboard|"
+            r"summari[sz]e|translate|check|show|list|toggle|turn|set|enable|disable|increase|decrease|raise|lower|"
+            r"khol|kholo|band|chalu|badha|bada|kam|ghata|dhund|dhoond|bana|banao|bhej|bhejo|dikha|dikhao|padh|padho|hata|hatao|kar\s*de|kar\s*do|karde|kardo|karo|le\s*lo|lelo"
+            r")\b|https?://|\.[a-z]{2,4}\b",
+            _re.IGNORECASE,
+        )
+    return bool(_TOOL_INTENT_PATTERN.search(text))
+
+
 def try_fast_os_reflex(command: str):
     """Single LLM front-door (runs only after deterministic handlers missed).
     Schema-driven tool calling with live OS context. Returns None for plain chat so main's normal LLM answers."""
+    if not _has_tool_or_os_intent(command):
+        return None
     try:
         from ..ai_router import ask_groq_fast
         return run_autonomous_brain(str(command or ""), ask_groq_fast)

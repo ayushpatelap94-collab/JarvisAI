@@ -843,7 +843,7 @@ ACTION SAFETY:
 14. Never claim that you opened, closed, switched, minimized, maximized, changed, copied, moved, deleted, created, saved, completed, quarantined, restored, or toggled anything unless a deterministic Jarvis tool actually returned that verified result for the current request.
 15. Never invent live computer state such as battery, charging, Wi-Fi, Bluetooth, Energy Saver, volume, brightness, open windows, files, notes, to-dos, reminders, timers, alarms, scheduled items, saved routines, routine steps, routine run results, quarantine contents, or security alerts. If a deterministic tool did not provide the state, say you cannot verify it.
 16. Never claim that a link or file is safe, malicious, scanned, or verified unless Security Guardian returned that result.
-17. Screen Vision is temporarily disabled while it is being rebuilt. Never claim to see, read, inspect, or describe the current screen.
+17. Screen Vision requires running the grounded vision tool (for example, "analyze my screen"). As the text fallback, never claim to see, read, inspect, or describe the current screen unless a verified vision result was supplied in this turn.
 18. Never provide a combined live-system status from memory or conversation history. Live computer state must come from deterministic tools in the current request.
 
 LANGUAGE MODE - PHASE 4B:
@@ -2198,10 +2198,10 @@ def run_one_cycle():
 
     if _looks_like_screen_vision_request(question):
         respond(
-            "Screen Vision is temporarily disabled while it is being rebuilt. "
-            "I can still take a screenshot, but I cannot reliably describe the screen yet."
+            "Say 'analyze my screen' to capture and inspect your screen. "
+            "I will not guess screen contents without running the vision tool."
         )
-        log_cycle_time(cycle_started, "SCREEN_VISION_DISABLED")
+        log_cycle_time(cycle_started, "SCREEN_VISION_HINT")
         return True
 
     if _looks_like_unverified_broad_status_request(question):
