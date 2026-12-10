@@ -2,6 +2,16 @@
 
 JarvisAI is a Windows-based Python AI assistant built around a lightweight, modular architecture. It combines fast cloud LLM responses with local CPU-friendly components for voice detection, wake-word activation, semantic document search (RAG), companion memory, desktop automation, and live browser control.
 
+## Interface Preview (Dual-Mode HUD)
+
+JarvisAI ships with a compact floating **Capsule HUD** (`src/hud.py`) that expands on click into the full **Cyan Dashboard HUD** (`src/hud_dashboard.py`) with live telemetry and direct Wi-Fi/Bluetooth controls.
+
+### Compact Floating Capsule HUD
+![Jarvis Capsule HUD](assets/hud_capsule.png)
+
+### Full Expandable Cyan Dashboard HUD
+![Jarvis Full Dashboard HUD](assets/hud_dashboard.png)
+
 ## Key Features
 
 - **Smart Ears (Voice + Wake Word)** (`src/smart_ears.py`, `src/listen.py`)
