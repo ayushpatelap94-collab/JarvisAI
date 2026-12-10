@@ -1,6 +1,21 @@
 # JarvisAI - Modular Local-First Python Voice Assistant
 
+[![JarvisAI CI](https://github.com/ayushpatelap94-collab/JarvisAI/actions/workflows/ci.yml/badge.svg)](https://github.com/ayushpatelap94-collab/JarvisAI/actions/workflows/ci.yml)
+
 JarvisAI is a Windows-based Python AI assistant built around a lightweight, modular architecture. It combines fast cloud LLM responses with local CPU-friendly components for voice detection, wake-word activation, semantic document search (RAG), companion memory, desktop automation, and live browser control.
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+    A[Smart Ears: Silero VAD + openWakeWord] --> B[STT: Google / Whisper + Echo Filter]
+    B --> C[Deterministic Engine: Apps, Radios, Files, RAG, Web Agent, Phone]
+    C -->|Unmatched + OS/Tool Intent| D[Guarded Tool Router]
+    C -->|Plain Chat| E[Hybrid Brain: Groq LPU -> Ollama qwen3:8b]
+    D --> E
+    E --> F[Security Guard + Verification]
+    F --> G[Offline pyttsx3 TTS + Dual-Mode HUD]
+```
 
 ## Interface Preview (Dual-Mode HUD)
 
