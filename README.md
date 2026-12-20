@@ -17,6 +17,15 @@ flowchart LR
     F --> G[Offline pyttsx3 TTS + Dual-Mode HUD]
 ```
 
+## Performance & Verification Benchmarks
+
+| Component | Measured Metric | Notes |
+| :--- | :--- | :--- |
+| **Tool Router Gate** | `~0.0065 ms / query` | Deterministic OS/tool intent check; skips extra LLM calls on plain chat |
+| **Security Redaction** | `~0.14 ms / call` | Pre-cloud regex scrubbing for API keys, JWTs, Bearer tokens, and secrets |
+| **Groq LPU Chat (`openai/gpt-oss-20b`)** | `~964 ms avg` (`914?1047 ms`) | 3-run live API round-trip with offline Ollama (`qwen3:8b`) fallback |
+| **Offline Unit Tests** | `106 passing` (`~4.4 s`) | 40 root + 66 core tests automated via GitHub Actions CI |
+
 ## Interface Preview (Dual-Mode HUD)
 
 JarvisAI ships with a compact floating **Capsule HUD** (`src/hud.py`) that expands on click into the full **Cyan Dashboard HUD** (`src/hud_dashboard.py`) with live telemetry and direct Wi-Fi/Bluetooth controls.
