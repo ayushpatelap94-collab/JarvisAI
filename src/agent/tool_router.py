@@ -138,8 +138,33 @@ def _has_tool_or_os_intent(command: str) -> bool:
     text = str(command or "").strip()
     if not text:
         return False
+    import re as _re
+
+    conceptual_re = getattr(_has_tool_or_os_intent, "_conceptual_re", None)
+    if conceptual_re is None:
+        conceptual_re = _re.compile(
+            r"^\s*(?:what\s+(?:is|are|was|were)|who\s+(?:is|was|are|were)|"
+            r"explain|define|history\s+of|difference\s+between|"
+            r"how\s+(?:does|do|did|to)|why\s+(?:does|do|is|are)|tell\s+me\s+about)\b",
+            _re.IGNORECASE,
+        )
+        _has_tool_or_os_intent._conceptual_re = conceptual_re
+
+    anchor_re = getattr(_has_tool_or_os_intent, "_anchor_re", None)
+    if anchor_re is None:
+        anchor_re = _re.compile(
+            r"\b(?:my|mere|meri|mera|this|current|active|right\s+now|"
+            r"percentage|status|level|usage|left|remaining|"
+            r"on\s+(?:my\s+)?screen|notes?|files?|folders?|downloads?|desktop|documents?|laptop|pc|phone)\b"
+            r"|https?://|\.[a-z]{2,4}\b",
+            _re.IGNORECASE,
+        )
+        _has_tool_or_os_intent._anchor_re = anchor_re
+
+    if conceptual_re.search(text) and not anchor_re.search(text):
+        return False
+
     if _TOOL_INTENT_PATTERN is None:
-        import re as _re
         _TOOL_INTENT_PATTERN = _re.compile(
             r"\b("
             r"open|close|launch|start|run|execute|stop|kill|quit|"
@@ -147,7 +172,7 @@ def _has_tool_or_os_intent(command: str) -> bool:
             r"website|site|url|link|tab|tabs|window|windows|browser|chrome|edge|vscode|code|notepad|calc|calculator|explorer|spotify|"
             r"minimi[sz]e|maximi[sz]e|restore|focus|switch|snap|"
             r"organi[sz]e|sort|clean|cleanup|tidy|undo|"
-            r"file|files|folder|folders|dir|directory|download|downloads|desktop|document|documents|pictures|videos|music|drive|path|pdf|doc|docx|txt|csv|rag|index|knowledge|"
+            r"file|files|folder|folders|dir|directory|download|downloads|desktop|document|documents|pictures|videos|music|song|gaana|drive|path|pdf|doc|docx|txt|csv|rag|index|knowledge|"
             r"create|make|rename|copy|move|delete|remove|trash|save|write|append|edit|export|extract|zip|unzip|"
             r"note|notes|todo|todos|task|tasks|remind|reminder|reminders|timer|alarm|schedule|routine|routines|"
             r"screen|screenshot|capture|camera|webcam|photo|image|picture|analy[sz]e|inspect|ocr|vision|"
@@ -157,7 +182,7 @@ def _has_tool_or_os_intent(command: str) -> bool:
             r"send|sms|message|text|call|phone|whatsapp|email|mail|notify|"
             r"cpu|ram|gpu|disk|storage|memory|remember|forget|architecture|skill|hud|dashboard|"
             r"summari[sz]e|translate|check|show|list|toggle|turn|set|enable|disable|increase|decrease|raise|lower|"
-            r"khol|kholo|band|chalu|badha|bada|kam|ghata|dhund|dhoond|bana|banao|bhej|bhejo|dikha|dikhao|padh|padho|hata|hatao|kar\s*de|kar\s*do|karde|kardo|karo|le\s*lo|lelo"
+            r"khol|kholo|band|chalu|chala|chalao|rok|roko|badha|bada|kam|ghata|dhund|dhoond|bana|banao|bhej|bhejo|dikha|dikhao|padh|padho|hata|hatao|kar\s*de|kar\s*do|karde|kardo|karo|le\s*lo|lelo"
             r")\b|https?://|\.[a-z]{2,4}\b",
             _re.IGNORECASE,
         )

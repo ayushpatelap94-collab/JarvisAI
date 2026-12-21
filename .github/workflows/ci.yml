@@ -30,3 +30,6 @@ jobs:
 
       - name: Run core unit tests
         run: python -m unittest discover -s tests/core -v
+
+      - name: Run router intent accuracy eval
+        run: python scripts/eval_router.py
