@@ -86,6 +86,29 @@ def _is_structured_internal_prompt(messages) -> bool:
     return any(mk in combined for mk in markers)
 
 
+_CASUAL_NO_RAG_RE = re.compile(
+    r"^(?:hi|hello|hey|yo|sup|good\s+(?:morning|afternoon|evening|night)|"
+    r"can\s+you\s+hear\s+me|are\s+you\s+(?:there|listening|awake|online)|"
+    r"how\s+are\s+you|what(?:'s|\s+is)\s+up|kya\s+haal|sun(?:ai)?\s+(?:de\s+)?raha|"
+    r"thanks|thank\s+you|ok|okay|nice|cool|awesome|great|bye|goodbye)[\s?.!]*$",
+    re.IGNORECASE,
+)
+_RAG_HINT_RE = re.compile(
+    r"\b(?:note|notes|pdf|doc|docs|document|file|files|syllabus|exam|unit|chapter|"
+    r"lecture|assignment|resume|project|study|explain|define|formula|theorem|code|error|how\s+does|what\s+is)\b",
+    re.IGNORECASE,
+)
+
+
+def _should_query_local_rag(user_text: str) -> bool:
+    t = (user_text or "").strip()
+    if not t or _CASUAL_NO_RAG_RE.match(t):
+        return False
+    if _RAG_HINT_RE.search(t):
+        return True
+    return len(t.split()) >= 6
+
+
 def _enrich_conversational_messages(messages):
     if not messages or _is_structured_internal_prompt(messages):
         return messages, None
@@ -112,7 +135,7 @@ def _enrich_conversational_messages(messages):
         pass
     try:
         from .local_rag import build_rag_prompt_context
-        if len(last_user.split()) >= 3:
+        if _should_query_local_rag(last_user):
             rag_ctx = build_rag_prompt_context(last_user)
             if rag_ctx:
                 sys_parts.append(rag_ctx)
@@ -120,8 +143,22 @@ def _enrich_conversational_messages(messages):
         pass
     if not sys_parts:
         return messages, None
-    history_slice = _CONVERSATION_HISTORY[-_MAX_HISTORY_MESSAGES:] if len(messages) <= 2 else []
-    enriched = [{"role": "system", "content": "\n\n".join(sys_parts)}] + history_slice + list(messages)
+
+    # Merge into ONE unified system prompt (never send two conflicting system messages)
+    msg_list = list(messages)
+    existing_sys = []
+    rest = []
+    for m in msg_list:
+        if m.get("role") == "system":
+            c = str(m.get("content", "")).strip()
+            if c:
+                existing_sys.append(c)
+        else:
+            rest.append(m)
+
+    unified_sys = "\n\n".join(sys_parts + existing_sys)
+    history_slice = _CONVERSATION_HISTORY[-_MAX_HISTORY_MESSAGES:] if len(rest) <= 1 else []
+    enriched = [{"role": "system", "content": unified_sys}] + history_slice + rest
     return enriched, None
 
 
